@@ -1,16 +1,19 @@
 #include <stdio.h>
 
-int main(void) {
-    int i;
-    
-    // 이 반복문은 5번 실행됩니다.
-    for (i = 0; i < 5; i++) {
-        int temp = 1; // 블록 '{' 안으로 들어올 때 temp가 새로 '생성'됩니다[cite: 59, 60].
-        
-        printf("temp = %d\n", temp);
-        
-        temp++; // temp를 1 증가시켜서 2로 만듭니다[cite: 60].
-    } // 블록 '}'을 빠져나가는 순간 temp는 메모리에서 완전히 '소멸'합니다.
+int inc(int counter);
 
+int main(void) {
+    int i = 10;
+    
+    printf("함수 호출전 i=%d\n", i);
+    inc(i); // 함수에 i 값을 넘겨줍니다.
+    printf("함수 호출후 i=%d\n", i);
+    
     return 0;
 }
+
+// 매개변수 counter는 이 함수 내에서만 쓰이는 지역 변수입니다.
+int inc(int counter) {
+    counter++; // 값을 1 증가시킵니다[cite: 62].
+    return counter;
+} // 함수가 종료되면 counter는 메모리에서 소멸합니다[cite: 61].
