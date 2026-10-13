@@ -1,19 +1,19 @@
 #include <stdio.h>
+void f(void);
 
-int inc(int counter);
+int i; // 함수들 밖에서 선언된 '전역 변수'입니다. 모든 함수가 이 i를 같이 씁니다!
 
 int main(void) {
-    int i = 10;
-    
-    printf("함수 호출전 i=%d\n", i);
-    inc(i); // 함수에 i 값을 넘겨줍니다.
-    printf("함수 호출후 i=%d\n", i);
-    
+    // main 함수에서 i를 0부터 4까지 5번 반복하려고 합니다[cite: 65].
+    for (i = 0; i < 5; i++) {
+        f();
+    }
     return 0;
 }
 
-// 매개변수 counter는 이 함수 내에서만 쓰이는 지역 변수입니다.
-int inc(int counter) {
-    counter++; // 값을 1 증가시킵니다[cite: 62].
-    return counter;
-} // 함수가 종료되면 counter는 메모리에서 소멸합니다[cite: 61].
+void f(void) {
+    // 그런데 f 함수 안에서도 똑같은 전역 변수 i를 건드려버립니다[cite: 65]!
+    for (i = 0; i < 10; i++) {
+        printf("#");
+    }
+}
