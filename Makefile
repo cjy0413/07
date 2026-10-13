@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -g -Wall
 TARGET = program
-SRCS = main.c
+SRCS = main.c sub.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(TARGET)
